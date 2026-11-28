@@ -299,13 +299,14 @@
     mpv
     celluloid
     loupe
-    # Ubuntu 24.04 LTS LibreOffice Writer 24.2 (via Distrobox; host LibreOffice omitted to avoid version conflicts)
+    # Ubuntu 24.04 LTS LibreOffice Writer 24.2 (via Distrobox; host LibreOffice omitted to avoid version conflicts).
+    # Scopes Arabic UI/navigation (LANG/LC_MESSAGES/LANGUAGE=ar_EG.UTF-8) strictly to LibreOffice while keeping the rest of NixOS in English.
     distrobox
     (pkgs.writeShellScriptBin "libreoffice" ''
-      exec ${pkgs.distrobox}/bin/distrobox-enter -n ubuntu-24-04 -- libreoffice "$@"
+      exec ${pkgs.distrobox}/bin/distrobox-enter -n ubuntu-24-04 -- env LANG=ar_EG.UTF-8 LC_MESSAGES=ar_EG.UTF-8 LANGUAGE=ar libreoffice "$@"
     '')
     (pkgs.writeShellScriptBin "soffice" ''
-      exec ${pkgs.distrobox}/bin/distrobox-enter -n ubuntu-24-04 -- soffice "$@"
+      exec ${pkgs.distrobox}/bin/distrobox-enter -n ubuntu-24-04 -- env LANG=ar_EG.UTF-8 LC_MESSAGES=ar_EG.UTF-8 LANGUAGE=ar soffice "$@"
     '')
     pdfarranger
     poppler-utils

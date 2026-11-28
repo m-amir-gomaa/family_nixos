@@ -23,7 +23,7 @@
    - `/home/noha/.local/share/applications/ubuntu-24-04-libreoffice-writer.desktop` (`Name=LibreOffice Writer`) is the **only** LibreOffice `.desktop` launcher on the system and is registered in `xdg.mime.defaultApplications` and `~/.config/mimeapps.list` as the default handler for `.docx`, `.odt`, `.doc`, and `.rtf`.
 3. **Arabic, Qira'at & Profile Configuration**:
    - Installed inside `ubuntu-24-04` and/or `/home/noha/nixos/modules/arabic-fonts.nix`: Ubuntu 24.04 `.deb` Noto/Amiri/Liberation/DejaVu/Scheherazade/KACST/Arabeyes fonts, 13 hash-pinned King Fahd Quran Printing Complex (`KFGQPC`) Qira'at & Arabic Symbols fonts, `libreoffice-gtk3`, `libreoffice-l10n-ar`, `hunspell-ar`, `default-jre`, and `CiteQuran-v3.0.oxt` (`Quran` menu; `.oxt` saved at `~/Documents/CiteQuran-v3.0.oxt`).
-   - `~/.config/libreoffice` enables Complex Text Layout (`ar-EG`) and centimeter (`cm`) horizontal and vertical rulers.
+   - `~/.config/libreoffice` and the `/run/current-system/sw/bin/{libreoffice,soffice}` wrappers set **Arabic (`ar` / `ar_EG.UTF-8`) navigation/UI exclusively inside LibreOffice Writer** (while the rest of NixOS/GNOME remains in English `en_US.UTF-8`), enable Complex Text Layout (`ar-EG`), and use centimeter (`cm`) horizontal and vertical rulers.
 4. **Calibre & ArtCraft**:
    - `ebook-convert` is pure upstream `pkgs.calibre` (no custom wrapper).
    - All 13 `ArtCraft` apps (`wordcraft`, `pdfcraft`, etc.) remain installed on the side with full system fonts mounted.
